@@ -1,0 +1,9 @@
+# Visual Studio local state and build outputs
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Restore dependencies from packages.config
+packages/
