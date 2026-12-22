@@ -1,0 +1,849 @@
+PROMPT LÀM BÀI WEB API + WINDOWS FORMS ĐÚNG MẪU DE2
+
+Hãy trực tiếp làm bài Tích hợp hệ thống phần mềm theo ảnh đề mới tôi gửi cùng prompt này, từ đọc đề, hoàn thiện solution/project trống tôi đã tạo sẵn, code, build, chạy thử đến phần triển khai nếu thuộc phạm vi bên dưới. Tôi đã tự tạo database và chạy dữ liệu theo đề. Bạn làm tiếp phần ứng dụng trên máy tôi, không chỉ đưa hướng dẫn hoặc code để tôi tự chép.
+
+BỐI CẢNH CHAT MỚI — BẮT BUỘC ĐỌC
+Tôi chỉ cung cấp: (1) solution/project trống đã tạo sẵn, (2) ảnh đề bài mới, (3) database đã tạo, (4) file prompt này. Không có lịch sử chat cũ, thư mục bài mẫu, video, file nén, package cache hay file SQL riêng là điều bình thường. Prompt này đã chứa quy trình, thông số giao diện và mã mẫu ở phụ lục; hãy đọc toàn bộ và dùng trực tiếp, không yêu cầu tôi cung cấp lại bài mẫu De2.
+
+File prompt có phụ lục dài. Đọc dưới dạng UTF-8 và chia thành từng đoạn nếu đầu ra công cụ bị giới hạn; nếu thấy "truncated" thì đọc tiếp đúng phần thiếu. Không xem việc đọc được phần đầu là đã đọc đủ mã mẫu và không bỏ qua Form1.Designer.cs ở cuối.
+
+Làm ngay trong solution/project trống của workspace hiện tại hoặc đường dẫn tôi chỉ định. Không tạo solution/thư mục bài khác. Nếu mới có solution rỗng thì thêm hai project cần thiết vào đó; nếu đã có một project đúng loại thì dùng lại và chỉ thêm project còn thiếu; nếu đã có cả hai thì hoàn thiện đúng hai project đó. Không tạo bản sao có hậu tố New/Final/v2. Thiếu thông tin kết nối DB thì chỉ hỏi phần thiếu, đồng thời tiếp tục phần code không phụ thuộc kết nối.
+
+Nếu workspace chỉ có .csproj mà chưa có bất kỳ .sln/.slnx nào, có thể tạo duy nhất một file solution tại thư mục làm bài hiện tại để chứa project sẵn có và project còn thiếu; đây là hoàn thiện bài hiện tại, không phải tạo bài/solution thay thế. Nếu đã có file solution thì dùng lại file đó.
+
+THÔNG TIN ĐẦU VÀO
+- Họ tên để đặt project: ThanNgocHuan.
+- Mã sinh viên: 2023606980.
+- Ảnh đề mới: [ĐÍNH KÈM ẢNH HOẶC ĐIỀN ĐƯỜNG DẪN TUYỆT ĐỐI].
+- SQL Server/instance đã tạo database: [ĐIỀN SERVER HIỂN THỊ TRONG SSMS].
+- Database đã tạo theo đề: [ĐIỀN TÊN DATABASE].
+- Kết nối: [Windows Authentication / SQL Server Authentication; nếu SQL Auth thì ghi user, không ghi mật khẩu vào prompt].
+- Schema: đọc trực tiếp metadata từ database đã tạo; không bắt buộc có file SQL. Nếu tôi có gửi SQL thì chỉ đọc, không chạy lại.
+- Solution/project đã tạo sẵn: [ĐƯỜNG DẪN NẾU CẦN]; nếu bỏ trống, kiểm tra workspace hiện tại để tìm đúng .sln/.slnx/.csproj. Nếu có nhiều solution không xác định được mục tiêu thì hỏi đúng một câu về đường dẫn; không tự chọn bài khác.
+- Nhánh chức năng nếu đề cho lựa chọn: [Thêm/Xóa; hoặc điền Sửa/Tìm theo đề]. Nếu bỏ trống và đề thật sự cho tự chọn, chọn Thêm và Xóa như De2.
+- Phần IIS: [THEO ĐỀ / CHỈ LOCAL]. Nếu không điền, mặc định THEO ĐỀ: đề có triển khai IIS thì phải làm cả IIS; đề không yêu cầu thì chỉ chạy local. Không được tự bỏ câu có điểm.
+
+Nếu tôi cung cấp thông tin khác ngoài các ô trên, dùng thông tin mới của tôi. Ô trống không có nghĩa là bạn được tự bịa dữ liệu. Tìm thông tin có sẵn trong workspace, cấu hình bài mới và metadata DB trước; chỉ hỏi ngắn gọn những gì thật sự còn thiếu. Không lấy tài khoản/mật khẩu hoặc tên database bài mẫu làm thông tin kết nối bài mới.
+
+Các ô vuông trên chỉ là chỗ điền tùy chọn, không phải chuỗi để chép vào mã. Nếu tôi chỉ gửi đề, DB và prompt, hãy dùng tên DB trong đề để đối chiếu database thật, dùng solution của workspace và các lựa chọn mặc định đã nêu. Chỉ hỏi thông tin kết nối còn thiếu hoặc không thể xác minh; không yêu cầu tôi điền lại cả biểu mẫu. Nếu chưa truy cập được DB và không có schema đáng tin cậy, có thể hoàn thiện khung project/cấu hình độc lập trước nhưng không tự đoán tên/kiểu cột để hoàn thiện model và nghiệp vụ.
+
+1. MỤC TIÊU VÀ GIỚI HẠN BẮT BUỘC
+
+Tôi muốn mã và giao diện giống mẫu De2 đã được chép trực tiếp vào phụ lục của file prompt này. Phụ lục và các thông số trong prompt là nguồn mẫu chính, đủ dùng khi không có thư mục nguồn gốc. Không tìm hoặc yêu cầu các file ngoài prompt để lấy mẫu. Không sửa file prompt. Chỉ thay các tên, trường dữ liệu, kiểu dữ liệu, chức năng và cấu hình môi trường mà đề mới thực sự yêu cầu. Nếu vẫn là cùng schema và chức năng thì giữ nguyên cách viết của mẫu.
+
+Thứ tự ưu tiên:
+1) Yêu cầu trực tiếp của tôi và phạm vi đã chọn.
+2) Đề mới quyết định tên project, tên action, HTTP verb, nghiệp vụ và giao diện nếu có ảnh riêng; database thật quyết định schema.
+3) Mẫu De2 quyết định cấu trúc, phong cách code, cách gọi API và giao diện còn lại.
+
+Không phụ thuộc bất kỳ prompt, solution hoặc cuộc hội thoại cũ nào. Tên namespace và đường dẫn tương đối ở tiêu đề các file phụ lục chỉ giúp nhận biết mã mẫu, không phải các đường dẫn bạn bắt buộc phải tìm trên máy mới.
+
+Không tự thêm tính năng, hiệu ứng, animation, theme, màu trang trí, biểu tượng, ảnh minh họa, màn hình đăng nhập, menu, dashboard, tìm kiếm, phân trang, sắp xếp, xuất Excel, upload ảnh, chọn ảnh, ComboBox hay control khác ngoài đề và mẫu. Trường ảnh dạng chuỗi trong mẫu chỉ là TextBox, không phải PictureBox.
+
+Không tự đổi sang ASP.NET Core, .NET 6/8/10, Minimal API, Swagger, WPF, MAUI, React hoặc web frontend. Không thêm Service, Repository, DTO phía API, DI, interface, AutoMapper, generic helper, logging hay kiến trúc nhiều tầng. Không tự đổi cách gọi API sang HttpClient, async/await, RestSharp hoặc Newtonsoft.Json ở client. Không nâng cấp gói/framework chỉ vì có bản mới.
+
+Không thêm project test, tài liệu, script chạy, file demo hay chức năng phụ vào sản phẩm nếu tôi không yêu cầu. Có thể dùng công cụ hoặc file tạm bên ngoài bài nộp để kiểm tra. Chỉ sửa khác mẫu ở mức tối thiểu khi có yêu cầu đề/schema hoặc lỗi thật đã xác minh; giải thích rõ phần khác đó khi bàn giao.
+
+2. ĐỌC MẪU VÀ ĐỀ TRƯỚC KHI CODE
+
+Đầu tiên kiểm tra solution/project trống đang có: loại project, TargetFrameworkVersion, namespace, AssemblyName, project reference, các file template và các package đã cài. Bỏ qua bin, obj, .vs, packages khi tìm mã nghiệp vụ. Giữ project đúng công nghệ đang có, không xóa rồi dựng lại tùy tiện.
+
+Sau đó đọc đủ 10 file mẫu đã nhúng tại PHỤ LỤC cuối prompt: controller, context, hai entity, Global.asax.cs, WebApiConfig.cs, Form1.cs, Form1.Designer.cs, lớp dữ liệu client và Program.cs. Các file cấu hình/project không nhúng nguyên bản thì hoàn thiện từ template đang có theo mục 4 và 5. Không dừng vì không có bản .csproj/Web.config của bài cũ.
+
+Đọc ảnh đề đầy đủ, gồm chữ trong ngoặc, tên API, HTTP verb, tham số, tên project và từng mục có điểm. Nếu không đọc được chỗ ảnh mờ, chỉ rõ chỗ đó để tôi bổ sung, không đoán.
+
+Trước khi tạo file, báo ngắn gọn trong chat: hai tên project, database/bảng/khóa, các action và verb sẽ làm, các nút tương ứng, có làm IIS hay không. Nếu thông tin đủ thì tiếp tục ngay, không dừng chờ xác nhận kế hoạch.
+
+Nếu đề ghi Thêm (hoặc Sửa), Xóa (hoặc Tìm) theo lựa chọn, chỉ làm đúng nhánh đã chọn và dùng cùng nhánh ở Câu 1 lẫn Câu 2. Nếu đề đã chỉ định rõ Sửa hoặc Tìm thì tuân theo đề. Không tự làm đủ năm thao tác. Mẫu De2 hiện có Danh sách + Thêm + Xóa + Kết thúc.
+
+Quy tắc giới hạn nhánh chỉ áp dụng khi đề cho lựa chọn. Nếu đề mới hoặc tôi yêu cầu rõ đủ Danh sách/Thêm/Sửa/Xóa/Tìm hay nhiều thao tác khác thì làm đủ đúng các thao tác được yêu cầu; khi đó thêm đúng các nút và action cần thiết theo cùng cách viết, không cắt bớt để ép giống ba action của De2.
+
+Ví dụ ảnh tham khảo quản lý nhân viên: database QLNV, bảng Nhanvien, khóa MaNV; DanhsachNV dùng GET, ThemNhanvien dùng POST hoặc SuaNhanvien dùng PUT, XoaNhanvien dùng DELETE hoặc TimNhanvien dùng GET theo MaNV. Đây chỉ là ví dụ; khi nhận đề khác phải lấy đúng tên trong đề khác.
+
+Đặt tên project đúng thứ tự đề yêu cầu. Nếu đề ghi MaSinhVien_HoTen thì dùng 2023606980_ThanNgocHuan và 2023606980_ThanNgocHuan_call, không giữ thứ tự tên của mẫu. Namespace C# phải hợp lệ; có thể dùng dấu gạch dưới ở đầu khi project bắt đầu bằng số, không đổi tên project chỉ để sửa namespace.
+
+3. DATABASE ĐÃ CÓ: CHỈ KIỂM TRA VÀ KẾT NỐI
+
+Tôi tự làm phần đầu database. Không chạy lại Dulieu.sql, không CREATE/DROP/ALTER database hoặc bảng, không thêm cột, seed, stored procedure, migration, Update-Database hay tái tạo dữ liệu. Nếu cần xem SQL thì chỉ đọc file. Nếu DB hoặc bảng chưa có, báo chính xác để tôi hoàn tất phần database; tiếp tục những việc độc lập có thể làm.
+
+Từ DB thật hoặc script đề, xác định schema/table, tên và thứ tự cột, kiểu SQL, độ dài, nullable, khóa chính, IDENTITY, khóa ngoại và các ràng buộc ảnh hưởng nhập dữ liệu. Dùng truy vấn metadata và SELECT có giới hạn để đối chiếu. Không dùng schema truonghocdb của mẫu cho đề khác.
+
+Khóa IDENTITY phải để SQL Server sinh, không gửi giá trị TextBox mã vào thao tác thêm, không dùng MAX + 1 hoặc IDENTITY_INSERT. Khóa không tự tăng thì phải nhập và gửi đúng. Giữ mã dạng chuỗi cùng số 0 đầu, điện thoại là chuỗi khi DB quy định chuỗi. Dùng đúng nullable cho số/ngày có thể NULL. Nhận diện cột computed/rowversion và các cột do DB sinh: ánh xạ đúng, không bắt nhập/gửi như trường thông thường, không gán khi sửa. Vẫn có thể hiển thị trong danh sách nếu đề cần. Không tạo TextBox chỉ để nhập navigation property hoặc cột hệ thống.
+
+Kết nối phải trỏ đúng instance và database tôi đã chuẩn bị. Ưu tiên phương thức xác thực tôi cung cấp. Không tự tạo login, đổi mật khẩu, cấp sysadmin hoặc thay thiết lập bảo mật toàn máy. Không in mật khẩu ra chat hay chép thông tin đăng nhập mẫu vào bài mới.
+
+4. HOÀN THIỆN SOLUTION/PROJECT TRỐNG ĐÚNG CÔNG NGHỆ
+
+Hoàn thiện solution đã có để chứa đúng hai project C# cần thiết; dùng lại project phù hợp đã tạo sẵn, chỉ thêm project còn thiếu:
+- ASP.NET Web Application (.NET Framework), Empty + Web API, .NET Framework 4.7.2, ASP.NET Web API 2, System.Web.Http.ApiController.
+- Windows Forms App (.NET Framework), .NET Framework 4.7.2.
+
+Chỉ đổi framework nếu đề quy định rõ hoặc máy thật thiếu thành phần và đã xác định phương án cần thiết. Không thay công nghệ vì dotnet CLI không có template cũ. Tìm Visual Studio/MSBuild qua vswhere khi chưa có trong PATH. Dùng MSBuild đi kèm Visual Studio và WebApplication targets để build project web cổ điển. Nếu công cụ build không hỗ trợ .slnx đang có thì build từng .csproj trong cùng solution; giữ nguyên solution đang dùng, không tự tạo thêm .sln hoặc solution thứ hai chỉ để vượt lỗi công cụ.
+
+Dùng template đang có và mã nguồn đã nhúng trong phụ lục để viết các file trong project mục tiêu. Nếu chỉ có solution rỗng thì tạo project bằng template phù hợp hoặc viết project classic tương đương khi công cụ tạo template không sẵn có. Không cần có thư mục mẫu để sao chép. Giữ GUID project hiện có; project thêm mới có GUID riêng. Đảm bảo namespace, AssemblyName, Global.asax Inherits, đường dẫn Compile/Content/Reference và solution reference nhất quán. Không thay tên bằng replace hàng loạt thiếu kiểm soát. Nếu project trống đặt sai tên theo đề, chỉnh tên/reference nhất quán trong cùng solution và thư mục mục tiêu, không tạo solution thay thế. Nếu project có mã ngoài template cần bảo toàn hoặc sai công nghệ nghiêm trọng thì báo rõ tình trạng trước khi thay phần đó, không xóa mù.
+
+Web API giữ gói như mẫu:
+- EntityFramework 6.4.4.
+- Microsoft.AspNet.WebApi, Microsoft.AspNet.WebApi.Client, Microsoft.AspNet.WebApi.Core, Microsoft.AspNet.WebApi.WebHost 5.2.9.
+- Microsoft.CodeDom.Providers.DotNetCompilerPlatform 2.0.1.
+- Newtonsoft.Json 13.0.3.
+
+Không giả định có thư mục packages của De2. Dùng cache NuGet hiện có nếu đủ, nếu thiếu thì restore/cài đúng phiên bản từ nguồn NuGet cấu hình hợp lệ; khi cần khai báo nguồn thì chỉ cấu hình trong phạm vi bài này. Đảm bảo packages.config, HintPath và import .props/.targets khớp package thực tế; không tham chiếu DLL trong bin của bài khác. Nếu máy mất mạng và thiếu package thì báo đúng package cần bổ sung, tiếp tục phần code độc lập; không yêu cầu cung cấp lại cả bài mẫu. Không sửa cấu hình NuGet toàn máy chỉ để build bài này.
+
+WinForms giống .csproj mẫu: tham chiếu System, System.Core, System.Data, System.Drawing, System.Runtime.Serialization, System.Windows.Forms và System.Xml theo nhu cầu mẫu. Không cài thêm Newtonsoft.Json hoặc System.Net.Http cho client vì cách gọi của mẫu không cần các gói đó.
+
+5. MODEL VÀ CẤU HÌNH WEB API
+
+Dùng EF6 Code First from existing database như mẫu: DbContext, DbSet<T>, entity .cs. Có thể dùng wizard ADO.NET Entity Data Model > Code First from database hoặc viết mã tương đương dựa trên metadata thật. Không tạo .edmx hoặc migrations.
+
+Context có constructor base("name=TenContext") khớp connectionStrings trong Web.config, providerName="System.Data.SqlClient". Entity có [Table], [Key], [StringLength], kiểu nullable và ánh xạ quan hệ cần thiết đúng DB. Khóa số không IDENTITY phải được ánh xạ DatabaseGeneratedOption.None khi EF convention suy ra sai. Không tự thêm navigation property không có quan hệ thật hoặc chức năng quản lý bảng liên quan.
+
+Database do tôi quản lý sẵn. Để EF6 không tự tạo DB khi cấu hình sai hoặc DB chưa có, thêm đúng một dòng System.Data.Entity.Database.SetInitializer<TenContext>(null); trong Application_Start trước lần dùng context đầu tiên. Giữ nguyên thứ tự tương đối của ba dòng cấu hình Web API bên dưới. Đây là phần bổ sung có chủ đích so với mã De2 để tuân thủ yêu cầu không tạo/thay schema; không dùng initializer khác hay migrations. Sai kết nối hoặc sai model thì báo/sửa cấu hình và ánh xạ, không sửa DB để khớp code.
+
+Giữ App_Start\WebApiConfig.cs gồm config.MapHttpAttributeRoutes() và route mặc định api/{controller}/{id}, id = RouteParameter.Optional.
+
+Trong Application_Start, giữ ba dòng theo đúng thứ tự:
+GlobalConfiguration.Configure(WebApiConfig.Register);
+GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+GlobalConfiguration.Configuration.Formatters.Remove(GlobalConfiguration.Configuration.Formatters.XmlFormatter);
+
+Hoàn thiện Global.asax, Web.config, EF provider, binding redirects và CodeDom từ template đang có và các package thật. Global.asax phải trỏ tới đúng namespace.WebApiApplication của project mới. Nếu thiếu cấu hình, tạo phần tối thiểu cần cho .NET Framework 4.7.2/Web API 2/EF6: đăng ký entityFramework section đúng vị trí trong configSections, provider EntityFramework.SqlServer, connectionStrings khớp context, compilation/httpRuntime targetFramework=4.7.2, extensionless handler và assembly references/binding redirects cần thiết. Các mục CodeDom chỉ đăng ký khi dùng package tương ứng và DLL đã có. Không cần Web.config của bài cũ để thực hiện. App.config WinForms khai báo supportedRuntime .NETFramework,Version=v4.7.2. Không tự thêm cấu hình CORS, proxy, lazy loading hoặc JSON khác khi chưa có yêu cầu/lỗi cụ thể.
+
+Với Newtonsoft.Json 13.0.3, kiểm tra bindingRedirect về assemblyVersion 13.0.0.0 cho các tham chiếu dùng bản cũ; không nhầm packageVersion 13.0.3 với assemblyVersion. Không giải quyết lỗi load assembly bằng cách hạ gói hoặc chép DLL ngẫu nhiên.
+
+6. CONTROLLER: BÁM ĐÚNG CÁCH VIẾT DE2
+
+Tạo một controller kế thừa ApiController. Khai báo context trực tiếp ở cấp lớp như:
+TenContext db = new TenContext();
+
+Mẫu thật đang dùng:
+- [HttpGet], [Route("api/th/ds")], public List<sinhvien> DanhsachSV(), return db.sinhviens.ToList();
+- [HttpPost], [Route("api/th/themsv")], public bool Themsinhvien([FromBody] sinhvien sinhvien): try { db.sinhviens.Add(sinhvien); db.SaveChanges(); return true; } catch (Exception) { return false; }.
+- [HttpDelete], [Route("api/th/xoasv")], public bool Xoasinhvien(int masv): lấy sinhvien bằng SingleOrDefault(x => x.masv == masv); nếu khác null thì Remove, SaveChanges, return true; cuối hàm return false. Mẫu không có try/catch cho action xóa.
+
+Thay kiểu, DbSet, tên biến, tên action và tham số theo đề mới. Không đổi SingleOrDefault thành Find/FirstOrDefault, không thêm kiểm tra trùng khóa hay try/catch mới chỉ vì sở thích. Không bọc kết quả bằng object khác, không đổi bool sang IHttpActionResult, không đổi ToList thành phân trang/OrderBy/Include/AsNoTracking.
+
+Tên method phải đúng tên đề yêu cầu. Nếu đề cho route cụ thể thì dùng đúng route. Nếu đề chỉ quy định tên method, mặc định route api/<TênMethodTheoĐề> để dễ kiểm tra và dùng y hệt ở WinForms; không tạo thêm route alias. Nếu đề không đặt tên method/route thì giữ cách đặt tên và cấu trúc api/th/... của De2, đổi phần đối tượng khi cần.
+
+Nếu nhánh được chọn là Sửa: viết một action PUT đơn giản theo cùng phong cách, nhận entity [FromBody], tìm theo khóa bằng SingleOrDefault, không có thì false, có thì gán từng trường được phép sửa, không sửa khóa, SaveChanges rồi true. Chỉ dùng try/catch theo cách action ghi dữ liệu của mẫu khi cần cho action mới.
+
+Nếu nhánh được chọn là Tìm: viết một action GET nhận khóa đúng tên/kiểu theo đề, dùng SingleOrDefault, trả entity hoặc null. Client giải tuần tự đúng kiểu entity. Không tự biến thành tìm gần đúng hoặc tìm theo tên.
+
+Các đoạn code cụ thể ở phụ lục là nguồn tham chiếu cách viết; không được chép tên sinh viên/trường học sang đề nhân viên/sản phẩm nếu không phù hợp.
+
+7. CHẠY VÀ KIỂM TRA WEB API LOCAL TRƯỚC
+
+Build API. Xác định cổng HTTP thực tế của bài mới từ cấu hình IIS Express hoặc cấu hình mới hợp lệ, kiểm tra tránh trùng cổng. Mẫu cũ dùng http://localhost:61288 nhưng không được xem đây là cổng luôn đúng. Không dừng tiến trình bài khác để chiếm cổng.
+
+Đặt Start Page vào route danh sách để mở ra JSON khi chạy. Chạy API bằng Visual Studio/IIS Express có sẵn hoặc lệnh tương đương. Không xem trang gốc 403/404 là API hỏng; phải kiểm tra đúng route. Gửi request thật, xác minh nội dung JSON và số liệu đọc được. Không chỉ kiểm tra build hoặc status 200.
+
+Kiểm tra thêm bằng application/x-www-form-urlencoded tương ứng WebClient.UploadValues của mẫu. [FromBody] entity, tên field và kiểu dữ liệu phải bind đúng. Giữ các formatter mặc định của HttpConfiguration, chỉ bỏ XmlFormatter theo mẫu: Web API 2 có JQueryMvcFormUrlEncodedFormatter đọc form thành entity; không xóa formatter này hoặc thêm formatter tự viết khi chưa có lỗi thật. Nếu đề bắt buộc JSON thì dùng DataContractJsonSerializer ghi body và WebClient.UploadData/WebRequest với Content-Type application/json, chỉ thay phần truyền body cần thiết. Nếu có lỗi tương thích format thực tế thì sửa ít nhất và giải thích, không tự đổi toàn bộ client sang thư viện khác.
+
+8. GIAO DIỆN WINFORMS GIỐNG FORM1.DESIGNER.CS
+
+Mở được Form1 trong WinForms Designer. Giữ Form1.cs + Form1.Designer.cs, InitializeComponent chứa khai báo/gán control và nối sự kiện theo mẫu; không xây form động bằng vòng lặp, không để logic HTTP trong Designer.
+
+Nếu đề không có ảnh giao diện riêng, lấy nội dung Form1.Designer.cs đã nhúng trong phụ lục làm nền để hoàn thiện Form1.Designer.cs của project hiện có. Với cùng số trường thì giữ tọa độ, kích thước, font, thứ tự control, TabIndex và cách bố trí. Chỉ đổi tên/text theo đối tượng đề mới. Nếu số trường khác thì thêm/bớt đúng số trường với khoảng cách dòng như mẫu; chỉ nới form và dịch bảng/nút khi cần để không chồng lấn. Không giữ trường sinhvien cũ nếu DB mới không có.
+
+Thông số mẫu chính xác:
+- Form1: ClientSize 900 x 500; Font Microsoft Sans Serif 9F; Text="Form1"; AutoScaleDimensions=(7F,15F); AutoScaleMode=Font.
+- label1 là tiêu đề: Location=(310,14), Size=(280,40), Font Microsoft Sans Serif 18F, TextAlign=MiddleCenter. Đổi "Quản lý sinh viên" thành đúng đối tượng mới.
+- Nhãn các trường: X=188; Y lần lượt 77,106,135,164,193,222; AutoSize=true. Các nhãn mẫu là Mã sv, Họ tên, Địa chỉ, Điện thoại, Mã lớp, Ảnh.
+- TextBox: X=282; Y lần lượt 74,103,132,161,190,219; Size=(147,22). Tên mẫu: txtmasv, txthoten, txtdiachi, txtdienthoai, txtmalop, txtanh.
+- btnDanhsach: Text="Danh sách", Location=(486,71), Size=(111,26).
+- btnThem: Text="Thêm", Location=(486,104), Size=(111,26). Nếu làm Sửa thì đổi đúng tên/text/handler thành nút Sửa tại vị trí này.
+- btnXoa: Text="Xóa", Location=(486,137), Size=(111,26). Nếu làm Tìm thì đổi đúng tên/text/handler thành nút Tìm tại vị trí này.
+- btnKetthuc: Text="Kết thúc", Location=(670,206), Size=(111,26), gọi Close().
+- dataGridView1: Location=(119,258), Size=(662,207), AllowUserToAddRows=false, AllowUserToDeleteRows=false, ReadOnly=true, ColumnHeadersHeightSizeMode=AutoSize. Giữ cột tự sinh từ lớp dữ liệu như mẫu, không thêm cột STT/nút hoặc style riêng.
+- Button UseVisualStyleBackColor=true. Giữ màu và đường viền mặc định Windows Forms; không ép FullRowSelect, Dock, Anchor, căn giữa màn hình hoặc thuộc tính khác mà mẫu không đặt nếu không có lý do bắt buộc.
+- Form Load và Click phải nối đúng một lần trong Designer, không nối trùng trong constructor.
+
+Không tự thêm sự kiện CellClick để đổ dữ liệu lên TextBox, làm mới ô nhập, xác nhận xóa, chống nháy hoặc tự tải ảnh vì mẫu không có. Giữ các ô nhập thuần TextBox như mẫu, trừ khi đề bắt buộc control khác.
+
+9. FORM1.CS: GIỮ HTTPWEBREQUEST, WEBCLIENT VÀ DATACONTRACTJSONSERIALIZER
+
+Client là một lớp dữ liệu phẳng tương tự Sinhvien.cs của mẫu, chỉ có các public property cần nhận/gửi, tên property khớp JSON, kiểu khớp DB, không chép navigation property EF sang client. Không tham chiếu project API hoặc EntityFramework từ WinForms. Giữ Program.cs với [STAThread], EnableVisualStyles, SetCompatibleTextRenderingDefault(false), Application.Run(new Form1()).
+
+Constructor Form1 chỉ InitializeComponent() như mẫu. Form1_Load gọi Hienthi(); btnDanhsach_Click cũng gọi Hienthi().
+
+Hienthi():
+- Khai báo string link chứa URL đầy đủ tới GET danh sách.
+- HttpWebRequest req = HttpWebRequest.CreateHttp(link).
+- using (WebResponse res = req.GetResponse()).
+- DataContractJsonSerializer(typeof(TenLopDuLieu[])).
+- object data = js.ReadObject(res.GetResponseStream()); dataGridView1.DataSource = data;
+- catch (WebException) hiện MessageBox ngắn như mẫu, thay đúng đối tượng.
+
+Nút Thêm:
+- Chỉ kiểm tra nhập tối thiểu theo kiểu dữ liệu/ràng buộc thật, theo cách Trim và TryParse trong mẫu; không tạo hệ thống validation hay UI báo lỗi mới.
+- string url chứa URL đầy đủ của action thêm.
+- using (var client = new WebClient()).
+- var item = new NameValueCollection(); gán item["TênCột"] từ các TextBox, chỉ các trường của bảng mới.
+- Không gửi khóa IDENTITY hoặc cột do DB sinh. Với khóa không IDENTITY, gửi đúng giá trị nhập. Xử lý chuỗi rỗng của trường nullable thành NULL đúng cách binding thực tế; không ép thành 0/ngày mặc định và không gửi chữ "null" như một giá trị dữ liệu. Kiểm tra tiếng Việt đi và về không bị lỗi mã hóa.
+- var response = client.UploadValues(url, item);
+- string msg = Encoding.UTF8.GetString(response);
+- MessageBox.Show("Kết quả thêm: " + msg); Hienthi();
+- catch (WebException) hiện thông báo lỗi gọi API theo mẫu.
+
+Nút Xóa:
+- Lấy khóa từ TextBox mã, TryParse khi khóa số; khóa chuỗi thì giữ đúng giá trị và mã hóa URL query value bằng công cụ .NET sẵn có.
+- Tạo query string đúng tên tham số của action, ví dụ ?MaNV=...; không giữ ?masv= khi đề mới dùng tên khác.
+- WebRequest req = WebRequest.CreateHttp(url); req.Method = "DELETE";
+- using (HttpWebResponse res = (HttpWebResponse)req.GetResponse()).
+- DataContractJsonSerializer(typeof(bool)); đọc bool.
+- MessageBox thông báo đã xóa hoặc không có mã tương ứng như mẫu; sau đó Hienthi().
+- catch (WebException) theo mẫu. Không thêm hộp thoại xác nhận xóa.
+
+Nếu làm Sửa: dùng WebClient + NameValueCollection như thêm nhưng UploadValues(url, "PUT", item); gửi khóa và đúng trường sửa; đọc phản hồi bool theo cùng cách mẫu, hiện kết quả và Hienthi(). Không tạo thêm nút Thêm nếu đề chỉ yêu cầu Sửa.
+
+Nếu làm Tìm: dùng GET + query khóa, HttpWebRequest/WebResponse và DataContractJsonSerializer(typeof(TenLopDuLieu)); nếu có kết quả thì hiển thị một phần tử trên dataGridView1, nếu null thì báo không tìm thấy và không để dữ liệu cũ gây hiểu nhầm. Nút Danh sách vẫn tải lại toàn bộ. Không tự thêm chức năng ngoài yêu cầu này.
+
+Các URL trong từng handler đặt trực tiếp như mẫu. Tất cả phải dùng cùng host/cổng/path thực tế của bài mới. Không tự chuyển URL sang appSettings, config helper hoặc thêm nút cài đặt. Không lặp api/api, không nhầm path route với virtual directory IIS.
+
+Ngày/giờ, số thập phân, bool, nullable nếu xuất hiện ở đề mới phải parse/serialize đúng theo schema và wire format thực tế, không dựa mù vào định dạng vùng của máy. Không áp đặt cách chuyển đổi của mẫu sinh viên lên mọi kiểu. Với trường ngày, phải thử giải tuần tự response thật bằng chính DataContractJsonSerializer của client; nếu Newtonsoft phía API xuất ngày không tương thích thì chỉ điều chỉnh cấu hình định dạng ngày/serializer tối thiểu cần thiết và thử lại. Không mặc định thay công nghệ toàn bài hoặc bỏ trường khó xử lý.
+
+10. KIỂM TRA XUYÊN SUỐT
+
+Build cả hai project bằng MSBuild phù hợp. Kiểm tra Designer mở được nếu có công cụ giao diện. Chạy API trước, sau đó chạy WinForms. Kiểm tra Form Load, Danh sách, thao tác ghi hoặc tìm theo nhánh đã chọn và Kết thúc.
+
+Với các thao tác ghi, dùng bản ghi thử riêng do bạn tạo cho lần kiểm tra này, mang nội dung dễ nhận biết, không sửa/xóa dữ liệu đề hoặc bản ghi có sẵn của tôi. Dùng khóa ngoại tồn tại từ DB. Đối với nhánh không có API thêm/xóa, có thể dùng DML tạm trên đúng bản ghi thử để chuẩn bị/dọn kiểm tra, không thay schema. Nếu quyền/kết nối không cho phép thì báo phần chưa kiểm tra, không tự thêm API phụ để hỗ trợ test. Sau khi thử, dọn đúng bản ghi thử; không reset seed IDENTITY hoặc xóa dữ liệu khác.
+
+Xác minh dữ liệu sau thêm/sửa/xóa bằng GET/SELECT, không kết luận thành công chỉ vì HTTP 200 hoặc MessageBox hiện ra; action bool có thể trả false với HTTP 200. Kiểm tra thêm một trường hợp mã không tồn tại cho Xóa/Tìm/Sửa nếu có. Giữ nguyên dữ liệu gốc.
+
+Nếu không có công cụ điều khiển UI, vẫn hoàn tất mã, build và kiểm tra HTTP/database thực tế trong khả năng công cụ; nói rõ phần form chưa bấm thử. Không tuyên bố đã nhìn/chạy UI khi chưa thực hiện. Không phụ thuộc bắt buộc vào Computer Use, Postman hoặc plugin phải cài mới nếu shell/công cụ sẵn có đã làm được.
+
+11. TRIỂN KHAI IIS KHI THUỘC PHẠM VI
+
+Chế độ CHỈ LOCAL: dừng ở IIS Express, báo rõ mục IIS chưa làm và số điểm theo đề nếu có. Không gọi IIS Express là đã triển khai IIS.
+
+Chế độ THEO ĐỀ và đề có yêu cầu IIS: hoàn tất phần local trước, build/publish Release vào thư mục riêng của bài mới; kiểm tra IIS Windows đã có ASP.NET 4.x và thành phần cần thiết. Chuẩn bị site/application riêng, đường dẫn physical và port không trùng, application pool .NET CLR v4.0 Integrated, cấu hình cần thiết đúng .NET Framework.
+
+Không ghi đè site có sẵn hoặc cấp quyền rộng toàn ổ đĩa. Nếu dùng Windows Authentication tới SQL Server, nhận biết identity app pool khác tài khoản chạy IIS Express: kiểm tra kết nối thực tế, chỉ áp dụng quyền tối thiểu trong phạm vi đã được phép; thiếu quyền thì báo chính xác phần cần tôi làm, không tự cấp sysadmin. Nếu thiếu quyền quản trị hoặc IIS component, tiếp tục chuẩn bị đủ output và các lệnh/bước cụ thể còn lại, báo blocker thật, không đánh dấu xong mục IIS.
+
+Kiểm tra URL route thật qua IIS, gồm application path nếu có. Nếu client dùng bản triển khai thì thay đúng URL trực tiếp trong các handler, rebuild và kiểm tra lại các chức năng. Không thêm nút chuyển môi trường. Khi báo kết quả, nêu rõ client đang gọi IIS Express hay IIS và URL nào.
+
+12. BÀN GIAO
+
+Tiếp tục sửa lỗi trong phạm vi được giao đến khi build và các bước kiểm tra cần thiết hoàn tất; không dừng sau khi chỉ tạo file. Không xin xác nhận lại từng bước đã được yêu cầu.
+
+Trả lời ngắn bằng tiếng Việt, gồm:
+- Đường dẫn solution, hai project và file exe WinForms.
+- Database/server đang dùng, không kèm mật khẩu.
+- Các action/verb/URL và các nút đã làm.
+- Cách mở/chạy lại: mở solution, chạy API trước, chạy WinForms sau; nêu cổng đang dùng và phần IIS nếu có.
+- Build nào đã chạy, chức năng nào đã thử thực tế.
+- Mục nào của đề còn thiếu, số điểm tương ứng nếu có; nguyên nhân và chính xác tôi cần cung cấp/thao tác gì để làm tiếp.
+- Chỗ nào buộc phải khác mẫu và vì sao; nếu không có thì không tự liệt kê cải tiến.
+
+Không tự sửa prompt này hay bài mẫu trong quá trình làm bài mới.
+
+PHỤ LỤC: MÃ THAM CHIẾU TRỰC TIẾP TỪ DE2
+Các đoạn sau giữ nguyên cách viết mẫu để chat mới có căn cứ đầy đủ ngay trong file này. Chúng chỉ là ví dụ đối tượng sinh viên; khi áp dụng phải đổi theo đề mới và schema thật. Không cần có nguồn local gốc hoặc lịch sử chat cũ. Đọc hết phụ lục, sau đó áp dụng vào solution/project trống của workspace hiện tại.
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\Controllers\TruongHocController.cs =====
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Http;
+using ThanNgocHuan_2023606980_De2.Models;
+
+namespace ThanNgocHuan_2023606980_De2.Controllers
+{
+    public class TruongHocController : ApiController
+    {
+        TruongHocContext db = new TruongHocContext();
+
+        [HttpGet]
+        [Route("api/th/ds")]
+        public List<sinhvien> DanhsachSV()
+        {
+            return db.sinhviens.ToList();
+        }
+
+        [HttpPost]
+        [Route("api/th/themsv")]
+        public bool Themsinhvien([FromBody] sinhvien sinhvien)
+        {
+            try
+            {
+                db.sinhviens.Add(sinhvien);
+                db.SaveChanges();
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        [HttpDelete]
+        [Route("api/th/xoasv")]
+        public bool Xoasinhvien(int masv)
+        {
+            sinhvien sv = db.sinhviens.SingleOrDefault(x => x.masv == masv);
+            if (sv != null)
+            {
+                db.sinhviens.Remove(sv);
+                db.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\Models\TruongHocContext.cs =====
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity;
+using System.Linq;
+
+namespace ThanNgocHuan_2023606980_De2.Models
+{
+    public partial class TruongHocContext : DbContext
+    {
+        public TruongHocContext()
+            : base("name=TruongHocContext")
+        {
+        }
+
+        public virtual DbSet<lophoc> lophocs { get; set; }
+        public virtual DbSet<sinhvien> sinhviens { get; set; }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\Models\sinhvien.cs =====
+namespace ThanNgocHuan_2023606980_De2.Models
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("sinhvien")]
+    public partial class sinhvien
+    {
+        [Key]
+        public int masv { get; set; }
+
+        [StringLength(30)]
+        public string hoten { get; set; }
+
+        [StringLength(30)]
+        public string diachi { get; set; }
+
+        [StringLength(12)]
+        public string dienthoai { get; set; }
+
+        public int? malop { get; set; }
+
+        [StringLength(255)]
+        public string anh { get; set; }
+
+        public virtual lophoc lophoc { get; set; }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\Models\lophoc.cs =====
+namespace ThanNgocHuan_2023606980_De2.Models
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("lophoc")]
+    public partial class lophoc
+    {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public lophoc()
+        {
+            sinhviens = new HashSet<sinhvien>();
+        }
+
+        [Key]
+        public int malop { get; set; }
+
+        [StringLength(30)]
+        public string tenlop { get; set; }
+
+        [StringLength(20)]
+        public string giangvien { get; set; }
+
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<sinhvien> sinhviens { get; set; }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\Global.asax.cs =====
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Http;
+using System.Web.Routing;
+
+namespace ThanNgocHuan_2023606980_De2
+{
+    public class WebApiApplication : System.Web.HttpApplication
+    {
+        protected void Application_Start()
+        {
+            GlobalConfiguration.Configure(WebApiConfig.Register);
+            GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+            GlobalConfiguration.Configuration.Formatters.Remove(GlobalConfiguration.Configuration.Formatters.XmlFormatter);
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_De2\App_Start\WebApiConfig.cs =====
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Http;
+
+namespace ThanNgocHuan_2023606980_De2
+{
+    public static class WebApiConfig
+    {
+        public static void Register(HttpConfiguration config)
+        {
+            // Web API configuration and services
+
+            // Web API routes
+            config.MapHttpAttributeRoutes();
+
+            config.Routes.MapHttpRoute(
+                name: "DefaultApi",
+                routeTemplate: "api/{controller}/{id}",
+                defaults: new { id = RouteParameter.Optional }
+            );
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_Call\Form1.cs =====
+using System;
+using System.Collections.Specialized;
+using System.Net;
+using System.Runtime.Serialization.Json;
+using System.Text;
+using System.Windows.Forms;
+
+namespace ThanNgocHuan_2023606980_Call
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            Hienthi();
+        }
+
+        private void Hienthi()
+        {
+            try
+            {
+                string link = "http://localhost:61288/api/th/ds";
+                HttpWebRequest req = HttpWebRequest.CreateHttp(link);
+                using (WebResponse res = req.GetResponse())
+                {
+                    DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(Sinhvien[]));
+                    object data = js.ReadObject(res.GetResponseStream());
+                    dataGridView1.DataSource = data;
+                }
+            }
+            catch (WebException)
+            {
+                MessageBox.Show("Không tải được danh sách. Hãy kiểm tra Web API.", "Thông báo");
+            }
+        }
+
+        private void btnDanhsach_Click(object sender, EventArgs e)
+        {
+            Hienthi();
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            if (txthoten.Text.Trim() == "" || (txtmalop.Text.Trim() != "" && !int.TryParse(txtmalop.Text, out _)))
+            {
+                MessageBox.Show("Kiểm tra lại họ tên và mã lớp.", "Thông báo");
+                return;
+            }
+
+            string url = "http://localhost:61288/api/th/themsv";
+            using (var client = new WebClient())
+            {
+                var sv = new NameValueCollection();
+                sv["hoten"] = txthoten.Text;
+                sv["diachi"] = txtdiachi.Text;
+                sv["dienthoai"] = txtdienthoai.Text;
+                sv["malop"] = txtmalop.Text;
+                sv["anh"] = txtanh.Text;
+                try
+                {
+                    var response = client.UploadValues(url, sv);
+                    string msg = Encoding.UTF8.GetString(response);
+                    MessageBox.Show("Kết quả thêm: " + msg);
+                    Hienthi();
+                }
+                catch (WebException)
+                {
+                    MessageBox.Show("Không gọi được API thêm sinh viên.", "Thông báo");
+                }
+            }
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(txtmasv.Text, out int masv))
+            {
+                MessageBox.Show("Nhập mã sinh viên cần xóa.", "Thông báo");
+                return;
+            }
+
+            string str = string.Format("?masv={0}", masv);
+            string url = "http://localhost:61288/api/th/xoasv" + str;
+            WebRequest req = WebRequest.CreateHttp(url);
+            req.Method = "DELETE";
+            try
+            {
+                using (HttpWebResponse res = (HttpWebResponse)req.GetResponse())
+                {
+                    DataContractJsonSerializer js = new DataContractJsonSerializer(typeof(bool));
+                    bool ketqua = (bool)js.ReadObject(res.GetResponseStream());
+                    if (ketqua)
+                        MessageBox.Show("Đã xóa sinh viên có mã " + masv, "Thông báo");
+                    else
+                        MessageBox.Show("Không có sinh viên có mã " + masv, "Thông báo");
+                }
+                Hienthi();
+            }
+            catch (WebException)
+            {
+                MessageBox.Show("Không gọi được API xóa sinh viên.", "Thông báo");
+            }
+        }
+
+        private void btnKetthuc_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_Call\Form1.Designer.cs =====
+namespace ThanNgocHuan_2023606980_Call
+{
+    partial class Form1
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtmasv = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txthoten = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtdiachi = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtdienthoai = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
+            this.txtmalop = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.txtanh = new System.Windows.Forms.TextBox();
+            this.btnDanhsach = new System.Windows.Forms.Button();
+            this.btnThem = new System.Windows.Forms.Button();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.btnKetthuc = new System.Windows.Forms.Button();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.SuspendLayout();
+            //
+            // label1
+            //
+            this.label1.Location = new System.Drawing.Point(310, 14);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(280, 40);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Quản lý sinh viên";
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F);
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            //
+            // label2
+            //
+            this.label2.Location = new System.Drawing.Point(188, 77);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(80, 16);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "Mã sv";
+            this.label2.AutoSize = true;
+            //
+            // txtmasv
+            //
+            this.txtmasv.Location = new System.Drawing.Point(282, 74);
+            this.txtmasv.Name = "txtmasv";
+            this.txtmasv.Size = new System.Drawing.Size(147, 22);
+            this.txtmasv.TabIndex = 2;
+            //
+            // label3
+            //
+            this.label3.Location = new System.Drawing.Point(188, 106);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(80, 16);
+            this.label3.TabIndex = 3;
+            this.label3.Text = "Họ tên";
+            this.label3.AutoSize = true;
+            //
+            // txthoten
+            //
+            this.txthoten.Location = new System.Drawing.Point(282, 103);
+            this.txthoten.Name = "txthoten";
+            this.txthoten.Size = new System.Drawing.Size(147, 22);
+            this.txthoten.TabIndex = 4;
+            //
+            // label4
+            //
+            this.label4.Location = new System.Drawing.Point(188, 135);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(80, 16);
+            this.label4.TabIndex = 5;
+            this.label4.Text = "Địa chỉ";
+            this.label4.AutoSize = true;
+            //
+            // txtdiachi
+            //
+            this.txtdiachi.Location = new System.Drawing.Point(282, 132);
+            this.txtdiachi.Name = "txtdiachi";
+            this.txtdiachi.Size = new System.Drawing.Size(147, 22);
+            this.txtdiachi.TabIndex = 6;
+            //
+            // label5
+            //
+            this.label5.Location = new System.Drawing.Point(188, 164);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(80, 16);
+            this.label5.TabIndex = 7;
+            this.label5.Text = "Điện thoại";
+            this.label5.AutoSize = true;
+            //
+            // txtdienthoai
+            //
+            this.txtdienthoai.Location = new System.Drawing.Point(282, 161);
+            this.txtdienthoai.Name = "txtdienthoai";
+            this.txtdienthoai.Size = new System.Drawing.Size(147, 22);
+            this.txtdienthoai.TabIndex = 8;
+            //
+            // label6
+            //
+            this.label6.Location = new System.Drawing.Point(188, 193);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(80, 16);
+            this.label6.TabIndex = 9;
+            this.label6.Text = "Mã lớp";
+            this.label6.AutoSize = true;
+            //
+            // txtmalop
+            //
+            this.txtmalop.Location = new System.Drawing.Point(282, 190);
+            this.txtmalop.Name = "txtmalop";
+            this.txtmalop.Size = new System.Drawing.Size(147, 22);
+            this.txtmalop.TabIndex = 10;
+            //
+            // label7
+            //
+            this.label7.Location = new System.Drawing.Point(188, 222);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(80, 16);
+            this.label7.TabIndex = 11;
+            this.label7.Text = "Ảnh";
+            this.label7.AutoSize = true;
+            //
+            // txtanh
+            //
+            this.txtanh.Location = new System.Drawing.Point(282, 219);
+            this.txtanh.Name = "txtanh";
+            this.txtanh.Size = new System.Drawing.Size(147, 22);
+            this.txtanh.TabIndex = 12;
+            //
+            // btnDanhsach
+            //
+            this.btnDanhsach.Location = new System.Drawing.Point(486, 71);
+            this.btnDanhsach.Name = "btnDanhsach";
+            this.btnDanhsach.Size = new System.Drawing.Size(111, 26);
+            this.btnDanhsach.TabIndex = 13;
+            this.btnDanhsach.Text = "Danh sách";
+            this.btnDanhsach.UseVisualStyleBackColor = true;
+            this.btnDanhsach.Click += new System.EventHandler(this.btnDanhsach_Click);
+            //
+            // btnThem
+            //
+            this.btnThem.Location = new System.Drawing.Point(486, 104);
+            this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new System.Drawing.Size(111, 26);
+            this.btnThem.TabIndex = 14;
+            this.btnThem.Text = "Thêm";
+            this.btnThem.UseVisualStyleBackColor = true;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
+            //
+            // btnXoa
+            //
+            this.btnXoa.Location = new System.Drawing.Point(486, 137);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(111, 26);
+            this.btnXoa.TabIndex = 15;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = true;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
+            //
+            // btnKetthuc
+            //
+            this.btnKetthuc.Location = new System.Drawing.Point(670, 206);
+            this.btnKetthuc.Name = "btnKetthuc";
+            this.btnKetthuc.Size = new System.Drawing.Size(111, 26);
+            this.btnKetthuc.TabIndex = 16;
+            this.btnKetthuc.Text = "Kết thúc";
+            this.btnKetthuc.UseVisualStyleBackColor = true;
+            this.btnKetthuc.Click += new System.EventHandler(this.btnKetthuc_Click);
+            //
+            // dataGridView1
+            //
+            this.dataGridView1.Location = new System.Drawing.Point(119, 258);
+            this.dataGridView1.Name = "dataGridView1";
+            this.dataGridView1.Size = new System.Drawing.Size(662, 207);
+            this.dataGridView1.TabIndex = 17;
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.AllowUserToDeleteRows = false;
+            this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            //
+            // Form1
+            //
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(900, 500);
+            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.btnKetthuc);
+            this.Controls.Add(this.btnXoa);
+            this.Controls.Add(this.btnThem);
+            this.Controls.Add(this.btnDanhsach);
+            this.Controls.Add(this.txtanh);
+            this.Controls.Add(this.label7);
+            this.Controls.Add(this.txtmalop);
+            this.Controls.Add(this.label6);
+            this.Controls.Add(this.txtdienthoai);
+            this.Controls.Add(this.label5);
+            this.Controls.Add(this.txtdiachi);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.txthoten);
+            this.Controls.Add(this.label3);
+            this.Controls.Add(this.txtmasv);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.Name = "Form1";
+            this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtmasv;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox txthoten;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox txtdiachi;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.TextBox txtdienthoai;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox txtmalop;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.TextBox txtanh;
+        private System.Windows.Forms.Button btnDanhsach;
+        private System.Windows.Forms.Button btnThem;
+        private System.Windows.Forms.Button btnXoa;
+        private System.Windows.Forms.Button btnKetthuc;
+        private System.Windows.Forms.DataGridView dataGridView1;
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_Call\Sinhvien.cs =====
+namespace ThanNgocHuan_2023606980_Call
+{
+    public class Sinhvien
+    {
+        public int masv { get; set; }
+        public string hoten { get; set; }
+        public string diachi { get; set; }
+        public string dienthoai { get; set; }
+        public int? malop { get; set; }
+        public string anh { get; set; }
+    }
+}
+
+===== HẾT FILE MẪU =====
+
+===== FILE MẪU: ThanNgocHuan_2023606980_Call\Program.cs =====
+using System;
+using System.Windows.Forms;
+
+namespace ThanNgocHuan_2023606980_Call
+{
+    internal static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new Form1());
+        }
+    }
+}
+
+===== HẾT FILE MẪU =====
